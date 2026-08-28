@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TE AMO BMM ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+      text-align: center;
+      padding: 20px;
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Corazones Rebotando Estilo DVD */
+    .corazon-dvd {
+      position: absolute;
+      font-size: 35px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+
+    /* Modal de Pantalla de Inicio / Cuenta Regresiva */
+    .overlay-inicio {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 117, 140, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      color: white;
+    }
+
+    .btn-comenzar {
+      background: #ffffff;
+      color: #ff4757;
+      border: none;
+      padding: 16px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+
+    .numero-cuenta {
+      font-size: 6rem;
+      font-weight: bold;
+      font-family: 'Pacifico', cursive;
+      animation: pulso 1s infinite;
+    }
+
+    @keyframes pulso {
+      0% { transform: scale(0.8); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.8); opacity: 0.5; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 35px 25px;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      max-width: 550px;
+      width: 100%;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2.5rem;
+      font-family: 'Great Vibes', cursive;
+      margin-bottom: 8px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .subtitulo-gatitos {
+      font-size: 1.3rem;
+      color: #ff4757;
+      margin-bottom: 15px;
+    }
+
+    /* Galería de Fotos / Gatitos */
+    .gatitos-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .marco-gatito {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(214, 51, 132, 0.2);
+      border: 2px dashed #ff758c;
+      width: 45%;
+      min-width: 130px;
+    }
+
+    .preview-gatito {
+      width: 100%;
+      height: 120px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #ffe6ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-gatito img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn-subir {
+      display: inline-block;
+      margin-top: 6px;
+      background: #ff758c;
+      color: white;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* Mensaje tal cual lo pediste */
+    .poema-mensaje {
+      font-size: 1.05rem;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      background: #fff5f7;
+      padding: 22px;
+      border-radius: 20px;
+      border: 2px dashed #ff758c;
+      text-align: justify;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay de Cuenta Regresiva -->
+  <div class="overlay-inicio" id="overlay">
+    <h2>Una sorpresa para ti 🐾💖</h2>
+    <button class="btn-comenzar" id="btnIniciar" onclick="iniciarCuenta()">Toca aquí para abrir</button>
+    <div class="numero-cuenta" id="contador" style="display: none;">5</div>
+  </div>
+
+  <div class="card">
+    <h1 id="tituloMultilenguaje">TE AMO BMM ❤️</h1>
+    <div class="subtitulo-gatitos">🐱 🐾 🐱 🐾 🐱</div>
+
+    <!-- Sección de fotos de gatitos -->
+    <!-- Sección de fotos fijas -->
+    <div class="gatitos-grid">
+      <div class="marco-gatito">
+        <div class="preview-gatito">
+          <img src="gato.jpg" alt="Gato gracioso">
+        </div>
+        <span style="font-size: 0.8rem; color: #ff758c; font-weight: bold;">🐱 El minino</span>
+      </div>
+
+      <div class="marco-gatito">
+        <div class="preview-gatito">
+          <img src="foto1.jpg" alt="Mi niña sacando la lengua">
+        </div>
+        <span style="font-size: 0.8rem; color: #ff758c; font-weight: bold;">😜 Mi niña hermosa</span>
+      </div>
+
+      <div class="marco-gatito">
+        <div class="preview-gatito">
+          <img src="foto2.jpg" alt="Mi niña con cabello rizado">
+        </div>
+        <span style="font-size: 0.8rem; color: #ff758c; font-weight: bold;">❤️ Mi reina</span>
+      </div>
+    </div>
+
+    <!-- Poema exacto escrito por ti -->
+    <div class="poema-mensaje">
+      mami no seré ni sol de día ni luz que se asoma pero si por mi fuera yo querría ser hasta la sabana que te toca siento envidia de la luna por que puede ver tu sombra y envidia de la peine que en cuanto te organizas entre tus cabellos concierne que te toca tal vez no soy el hombre mas lindo del mundo pero puedo que te asombre lo que te brindo con amor rotundo espero que escuches la poesía de este hombre inmundo y que me pongas un bonito sobrenombre de fantasía con un dulzor rotundo
+    </div>
+  </div>
+
+  <audio id="musicaAudio" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // 1. Traducciones de "TE AMO BMM" en 11 idiomas
+    const traducciones = [
+      "TE AMO BMM ❤️",             // Español
+      "我爱你 BMM ❤️",              // Chino
+      "爱してる BMM ❤️",            // Japonés
+      "JE T'AIME BMM ❤️",          // Francés
+      "I LOVE YOU BMM ❤️",         // Inglés
+      "사랑해 BMM ❤️",             // Coreano
+      "ICH LIEBE DICH BMM ❤️",     // Alemán
+      "TI AMO BMM ❤️",             // Italiano
+      "EU TE AMO BMM ❤️",          // Portugués
+      "Я TEБЯ ЛЮБЛЮ BMM ❤️",       // Ruso
+      "KOCHAM CIĘ BMM ❤️"          // Polaco
+    ];
+
+    let indiceIdioma = 0;
+    setInterval(() => {
+      indiceIdioma = (indiceIdioma + 1) % traducciones.length;
+      document.getElementById('tituloMultilenguaje').innerText = traducciones[indiceIdioma];
+    }, 2000);
+
+    // 2. Cuenta regresiva para música
+    function iniciarCuenta() {
+      document.getElementById('btnIniciar').style.display = 'none';
+      const contadorEl = document.getElementById('contador');
+      contadorEl.style.display = 'block';
+
+      let cuenta = 5;
+      contadorEl.innerText = cuenta;
+
+      const intervalo = setInterval(() => {
+        cuenta--;
+        if (cuenta > 0) {
+          contadorEl.innerText = cuenta;
+        } else {
+          clearInterval(intervalo);
+          document.getElementById('overlay').style.display = 'none';
+          document.getElementById('musicaAudio').play();
+          lanzarConfettiGatunos();
+        }
+      }, 1000);
+    }
+
+    // 3. Corazones rebotando estilo DVD
+    const iconosCorazon = ['💖', '❤️', '💕', '💗', '🐾'];
+    const totalCorazones = 6;
+    const corazonesDVD = [];
+
+    for (let i = 0; i < totalCorazones; i++) {
+      const el = document.createElement('div');
+      el.classList.add('corazon-dvd');
+      el.innerText = iconosCorazon[i % iconosCorazon.length];
+      document.body.appendChild(el);
+
+      corazonesDVD.push({
+        element: el,
+        x: Math.random() * (window.innerWidth - 50),
+        y: Math.random() * (window.innerHeight - 50),
+        dx: (Math.random() < 0.5 ? 1 : -1) * (2 + Math.random() * 2),
+        dy: (Math.random() < 0.5 ? 1 : -1) * (2 + Math.random() * 2)
+      });
+    }
+
+    function animarDVD() {
+      const maxX = window.innerWidth - 45;
+      const maxY = window.innerHeight - 45;
+
+      corazonesDVD.forEach(c => {
+        c.x += c.dx;
+        c.y += c.dy;
+
+        if (c.x <= 0 || c.x >= maxX) {
+          c.dx *= -1;
+          c.element.innerText = iconosCorazon[Math.floor(Math.random() * iconosCorazon.length)];
+        }
+        if (c.y <= 0 || c.y >= maxY) {
+          c.dy *= -1;
+          c.element.innerText = iconosCorazon[Math.floor(Math.random() * iconosCorazon.length)];
+        }
+
+        c.element.style.left = c.x + 'px';
+        c.element.style.top = c.y + 'px';
+      });
+
+      requestAnimationFrame(animarDVD);
+    }
+
+    animarDVD();
+
+    // 4. Carga de imágenes locales
+    function cargarImagen(event, boxId) {
+      const reader = new FileReader();
+      reader.onload = function() {
+        const box = document.getElementById(boxId);
+        box.innerHTML = `<img src="${reader.result}" alt="Gatito">`;
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function lanzarConfettiGatunos() {
+      confetti({
+        particleCount: 80,
+        spread: 100,
+        origin: { y: 0.6 },
+        colors: ['#ff4757', '#ff758c', '#ffffff', '#ff9a9e']
+      });
+    }
+  </script>
+</body>
+</html>
